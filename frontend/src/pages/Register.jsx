@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { apiFetch } from "../api";
 
 function Register() {
   const [fullName, setFullName] = useState("");
@@ -22,23 +24,14 @@ function Register() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/auth/register", {
+      await apiFetch("/auth/register", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify({
           full_name: fullName,
           email: email,
           password: password,
         }),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Registration failed.");
-      }
 
       setMessage("Account created successfully! You can now log in.");
 
