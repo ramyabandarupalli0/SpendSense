@@ -1,10 +1,13 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy import URL
 
 load_dotenv()
+
+CA_PATH = Path(__file__).resolve().parents[2] / "ca.pem"
 
 DATABASE_URL = URL.create(
     drivername="mysql+pymysql",
@@ -17,6 +20,11 @@ DATABASE_URL = URL.create(
 
 engine= create_engine(
     DATABASE_URL,
+    connect_args={
+        "ssl_verify_cert":True,
+        "ssl_verify_identity":True,
+        "ssl_ca":str(CA_PATH)
+    },
     pool_pre_ping=True,
     pool_recycle=3600
     )
